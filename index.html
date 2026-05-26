@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pempek Palembang</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+header{
+    background:#ff7b00;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.produk{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:15px;
+}
+
+.card-body h2{
+    color:#ff7b00;
+    margin-bottom:10px;
+}
+
+.harga{
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#ff7b00;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e56e00;
+}
+
+.keranjang{
+    margin-top:40px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.item{
+    border-bottom:1px solid #ddd;
+    padding:15px 0;
+}
+
+.flex{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.hapus{
+    background:red;
+    padding:8px 15px;
+    width:auto;
+    margin-top:10px;
+}
+
+.total{
+    font-size:24px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-content{
+    background:white;
+    width:350px;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.popup img{
+    width:220px;
+    margin:15px 0;
+}
+
+.success{
+    display:none;
+    font-size:70px;
+    color:green;
+    margin:10px 0;
+}
+
+.close{
+    background:red;
+    margin-top:10px;
+}
+
+footer{
+    margin-top:40px;
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+PEMPEK PALEMBANG
+</header>
+
+<div class="container">
+
+<div class="produk">
+
+<!-- PRODUK 1 -->
+
+<div class="card">
+
+<img src="selambae.jpg">
+
+<div class="card-body">
+
+<h2>Pempek Kapal Selam</h2>
+
+<div class="harga">
+Rp 15.000
+</div>
+
+<input type="number" id="jumlah1" min="1" value="1">
+
+<button onclick="tambahKeranjang('Pempek Kapal Selam',15000,'jumlah1')">
+Tambah Ke Keranjang
+</button>
+
+</div>
+</div>
+
+<!-- PRODUK 2 -->
+
+<div class="card">
+
+<img src="lenjer.jpg">
+
+<div class="card-body">
+
+<h2>Pempek Lenjer</h2>
+
+<div class="harga">
+Rp 10.000
+</div>
+
+<input type="number" id="jumlah2" min="1" value="1">
+
+<button onclick="tambahKeranjang('Pempek Lenjer',10000,'jumlah2')">
+Tambah Ke Keranjang
+</button>
+
+</div>
+</div>
+
+<!-- PRODUK 3 -->
+
+<div class="card">
+
+<img src="bulat.jpg">
+
+<div class="card-body">
+
+<h2>Pempek Adaan</h2>
+
+<div class="harga">
+Rp 12.000
+</div>
+
+<input type="number" id="jumlah3" min="1" value="1">
+
+<button onclick="tambahKeranjang('Pempek Adaan',12000,'jumlah3')">
+Tambah Ke Keranjang
+</button>
+
+</div>
+</div>
+
+</div>
+
+<!-- KERANJANG -->
+
+<div class="keranjang">
+
+<h2>🛒 Keranjang</h2>
+
+<div id="listKeranjang"></div>
+
+<div class="total" id="totalHarga">
+Total : Rp 0
+</div>
+
+<button onclick="checkout()">
+Checkout QRIS
+</button>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2>Pembayaran QRIS</h2>
+
+<img src="qris.jpg">
+
+<div id="detailPesanan"></div>
+
+<div class="success" id="success">
+✔
+</div>
+
+<button onclick="sudahBayar()">
+Saya Sudah Bayar
+</button>
+
+<br><br>
+
+<a id="waLink" href="#" target="_blank">
+
+<button id="waButton" style="display:none;">
+Kirim Bukti WhatsApp
+</button>
+
+</a>
+
+<button class="close" onclick="tutupPopup()">
+Tutup
+</button>
+
+</div>
+</div>
+
+<footer>
+© 2026 Pempek Palembang
+</footer>
+
+<script>
+
+let keranjang = [];
+
+function tambahKeranjang(nama,harga,inputId){
+
+    let jumlah = parseInt(document.getElementById(inputId).value);
+
+    let item = keranjang.find(i => i.nama === nama);
+
+    if(item){
+        item.jumlah += jumlah;
+    }else{
+        keranjang.push({
+            nama:nama,
+            harga:harga,
+            jumlah:jumlah
+        });
+    }
+
+    tampilKeranjang();
+}
+
+function tampilKeranjang(){
+
+    let list = document.getElementById("listKeranjang");
+
+    list.innerHTML = "";
+
+    let total = 0;
+
+    keranjang.forEach((item,index)=>{
+
+        total += item.harga * item.jumlah;
+
+        list.innerHTML += `
+        
+        <div class="item">
+
+            <div class="flex">
+
+                <div>
+                    <b>${item.nama}</b><br>
+                    ${item.jumlah} porsi
+                </div>
+
+                <div>
+                    Rp ${(item.harga * item.jumlah).toLocaleString("id-ID")}
+                </div>
+
+            </div>
+
+            <button class="hapus" onclick="hapusItem(${index})">
+            Hapus
+            </button>
+
+        </div>
+
+        `;
+    });
+
+    document.getElementById("totalHarga").innerText =
+    "Total : Rp " + total.toLocaleString("id-ID");
+}
+
+function hapusItem(index){
+
+    keranjang.splice(index,1);
+
+    tampilKeranjang();
+}
+
+function checkout(){
+
+    if(keranjang.length == 0){
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    document.getElementById("popup").style.display = "flex";
+
+    let detail = "";
+
+    let total = 0;
+
+    keranjang.forEach(item=>{
+
+        total += item.harga * item.jumlah;
+
+        detail += `
+        <p>
+        ${item.nama} (${item.jumlah} porsi)
+        </p>
+        `;
+    });
+
+    detail += `
+    <h3>Total : Rp ${total.toLocaleString("id-ID")}</h3>
+    `;
+
+    document.getElementById("detailPesanan").innerHTML = detail;
+
+    document.getElementById("success").style.display = "none";
+
+    document.getElementById("waButton").style.display = "none";
+}
+
+function sudahBayar(){
+
+    document.getElementById("success").style.display = "block";
+
+    document.getElementById("waButton").style.display = "block";
+
+    let pesan = "Halo saya sudah bayar%0A";
+
+    let total = 0;
+
+    keranjang.forEach(item=>{
+
+        total += item.harga * item.jumlah;
+
+        pesan +=
+        item.nama + " - " +
+        item.jumlah + " porsi%0A";
+    });
+
+    pesan +=
+    "Total : Rp " + total.toLocaleString("id-ID");
+
+    document.getElementById("waLink").href =
+    "https://wa.me/6282185642092?text=" + pesan;
+}
+
+function tutupPopup(){
+    document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
